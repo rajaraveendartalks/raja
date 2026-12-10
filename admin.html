@@ -120,6 +120,10 @@
     </div>
   </header>
 
+  <p id="cms-connection-note" class="container" role="status" hidden style="margin:16px auto; color:var(--text-secondary);">
+    To upload images or save changes, run <strong>run_website.bat</strong> from the website's Git clone and
+    <a href="http://localhost:8090/admin.html">open the local admin</a>.
+  </p>
   <div class="admin-layout">
     <!-- Left Sidebar Navigation -->
     <aside class="admin-sidebar">
@@ -272,28 +276,50 @@
       });
     }
 
-    async function saveAllSiteDataToBackend() {
+    function escapeCMSMessage(value) {
+      const span = document.createElement("span");
+      span.textContent = value;
+      return span.innerHTML;
+    }
+
+    const localCMS = location.protocol === "http:" &&
+      ["localhost", "127.0.0.1"].includes(location.hostname) && location.port === "8090";
+
+    async function postCMS(path, payload) {
+      if (!localCMS) {
+        throw new Error("Open the local admin at localhost:8090 to upload or save. Start it with run_website.bat.");
+      }
+      let response;
       try {
-        const res = await fetch("/api/admin/save-data", {
+        response = await fetch(path, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ data: window.RR_DATA })
+          body: JSON.stringify(payload)
         });
-        const json = await res.json();
-        if (json.ok) {
-          if (json.deploy && json.deploy.ok) {
-            showToast("🚀 Saved Locally AND Auto-Deployed to GitHub & Live Vercel!");
-          } else if (json.deploy && json.deploy.needsAuth) {
-            showToast("✅ Saved locally! Connect GitHub once in 🚀 Cloud Deploy tab for live Vercel push.");
-          } else {
-            showToast("✅ Published locally! Click '🚀 1-Click Deploy' to push to GitHub & Vercel.");
-          }
-          return true;
+      } catch {
+        throw new Error("The local CMS is offline. Start run_website.bat and try again.");
+      }
+      const result = await response.json().catch(() => null);
+      if (result?.ok) return result;
+      if (result?.message || result?.error) throw new Error(result.message || result.error);
+      throw new Error("The local CMS could not complete the request.");
+    }
+
+    async function saveAllSiteDataToBackend() {
+      try {
+        const json = await postCMS("/api/admin/save-data", { data: window.RR_DATA });
+        if (json.deploy?.ok) {
+          showToast("Saved locally and pushed to GitHub. Vercel will deploy the update.");
+        } else if (json.deploy?.needsAuth) {
+          showToast("Saved locally. Sign in to GitHub to publish.");
+        } else if (json.deploy?.ok === false) {
+          showToast("Saved locally. GitHub rejected the push. Check Cloud Deploy before retrying.");
         } else {
-          showToast("❌ Error saving: " + json.error);
+          showToast("Saved locally. Use 1-Click Deploy when ready to publish.");
         }
+        return true;
       } catch (err) {
-        showToast("❌ Could not connect to server.py.");
+        showToast("Save failed: " + escapeCMSMessage(err.message));
       }
       return false;
     }
@@ -306,28 +332,15 @@
         btn.innerHTML = "⏳ Deploying to GitHub & Vercel...";
       }
       try {
-        // First ensure latest in-memory data is written to disk
-        await fetch("/api/admin/save-data", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ data: window.RR_DATA })
+        // Save before pushing, and let the push run only once.
+        await postCMS("/api/admin/save-data", { data: window.RR_DATA, deploy: false });
+        const json = await postCMS("/api/deploy/push", {
+          commitMessage: "1-Click Admin CMS Deploy to GitHub & Vercel"
         });
-
-        const res = await fetch("/api/deploy/push", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ commitMessage: "1-Click Admin CMS Deploy to GitHub & Vercel" })
-        });
-        const json = await res.json();
-        if (json.ok) {
-          showToast("🎉 " + json.message);
-          if (currentTab === "deploy") renderCurrentTab();
-        } else {
-          showToast("⚠️ " + (json.message || json.error));
-          switchAdminTab("deploy");
-        }
+        showToast(escapeCMSMessage(json.message));
+        if (currentTab === "deploy") renderCurrentTab();
       } catch (err) {
-        showToast("❌ Deploy error: " + err.message);
+        showToast("Deploy failed: " + escapeCMSMessage(err.message));
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -339,28 +352,31 @@
     async function uploadImageFile(fileInputEl, targetInputId, previewImgId) {
       const file = fileInputEl.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async function (evt) {
-        const dataUrl = evt.target.result;
-        try {
-          const res = await fetch("/api/upload", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ filename: file.name, dataUrl })
-          });
-          const json = await res.json();
-          if (json.ok) {
-            document.getElementById(targetInputId).value = json.url;
-            if (previewImgId && document.getElementById(previewImgId)) {
-              document.getElementById(previewImgId).src = json.url;
-            }
-            showToast("📸 Image uploaded to " + json.url);
-          }
-        } catch (e) {
-          showToast("❌ Upload failed: " + e.message);
+      const target = document.getElementById(targetInputId);
+      const form = fileInputEl.closest("form");
+      if (form) form.dataset.thumbnailUploading = "true";
+      fileInputEl.disabled = true;
+      try {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error("Could not read this image."));
+          reader.readAsDataURL(file);
+        });
+        const json = await postCMS("/api/upload", { filename: file.name, dataUrl });
+        if (target?.isConnected) {
+          target.value = json.url;
+          const preview = previewImgId && document.getElementById(previewImgId);
+          if (preview) preview.src = json.url;
+          showToast("Image uploaded.");
         }
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        showToast("Upload failed: " + escapeCMSMessage(err.message));
+      } finally {
+        fileInputEl.value = "";
+        fileInputEl.disabled = false;
+        if (form) delete form.dataset.thumbnailUploading;
+      }
     }
 
     function autoFetchYouTubeThumb(ytInputId, thumbInputId) {
@@ -471,6 +487,10 @@
 
       form.onsubmit = async (event) => {
         event.preventDefault();
+        if (form.dataset.thumbnailUploading) {
+          status.textContent = "Wait for the thumbnail upload to finish before saving.";
+          return;
+        }
         const fields = new FormData(form);
         const title = fields.get("title").trim();
         const description = fields.get("description").trim();
@@ -657,6 +677,12 @@
 
     async function saveEpisodeForm(e) {
       e.preventDefault();
+      if (e.currentTarget.dataset.thumbnailUploading) {
+        showToast("Wait for the thumbnail upload to finish before saving.");
+        return;
+      }
+      const submittedForm = e.currentTarget;
+      if (submittedForm.dataset.saving) return;
       const epNum = parseInt(document.getElementById("ep-num").value, 10);
       const ytUrl = document.getElementById("ep-yt").value.trim();
       let thumbUrl = document.getElementById("ep-thumb").value.trim();
@@ -692,18 +718,40 @@
         }
       };
 
+      const original = window.RR_DATA.episodes;
+      const updated = [...original];
+      if (original.some((episode, index) => index !== editingEpisodeIndex && Number(episode.epNumber) === epNum)) {
+        showToast("An episode with that number already exists. Use Edit on the existing entry.");
+        return;
+      }
       if (editingEpisodeIndex >= 0) {
-        const old = window.RR_DATA.episodes[editingEpisodeIndex];
-        newObj.takeaways = old.takeaways || newObj.takeaways;
-        newObj.poll = old.poll || newObj.poll;
-        window.RR_DATA.episodes[editingEpisodeIndex] = newObj;
-        editingEpisodeIndex = -1;
+        const previous = original[editingEpisodeIndex];
+        updated[editingEpisodeIndex] = {
+          ...previous, ...newObj,
+          id: previous.id,
+          guestId: previous.guestId ?? newObj.guestId,
+          takeaways: previous.takeaways ?? newObj.takeaways,
+          references: previous.references ?? newObj.references,
+          discussions: previous.discussions ?? newObj.discussions,
+          poll: previous.poll ?? newObj.poll
+        };
       } else {
-        window.RR_DATA.episodes.unshift(newObj);
+        updated.unshift(newObj);
       }
 
-      await saveAllSiteDataToBackend();
-      renderCurrentTab();
+      submittedForm.dataset.saving = "true";
+      const button = submittedForm.querySelector('button[type="submit"]');
+      button.disabled = true;
+      window.RR_DATA.episodes = updated;
+      const saved = await saveAllSiteDataToBackend();
+      if (!saved) {
+        window.RR_DATA.episodes = original;
+        delete submittedForm.dataset.saving;
+        button.disabled = false;
+        return;
+      }
+      editingEpisodeIndex = -1;
+      if (currentTab === "episodes" && submittedForm.isConnected) renderCurrentTab();
     }
 
     async function deleteEpisode(idx) {
@@ -1765,7 +1813,8 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      fetchSubmissions();
+      document.getElementById("cms-connection-note").hidden = localCMS;
+      if (localCMS) fetchSubmissions();
       renderCurrentTab();
     });
   </script>
