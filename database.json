@@ -1,5 +1,38 @@
 {
-  "vinumaree": [],
+  "vinumaree": [
+    {
+      "title": "జై వీరాంజనేయ",
+      "description": "మహా శక్తివంతుడు, స్వామిభక్తి, వినయ విధేయతలు కలిగిన హనుమంతుని గురించి తెలుసుకోవాలని ఉందా? అయితే ఆలస్యం చేయకుండా వినండి “జై వీరాంజనేయ” అనే ఆడియో బుక్ మీ కుకు ఎఫ్ ఎమ్‌లో.",
+      "thumbnail": "/uploads/vinumaree-jai-veeranjaneya.webp",
+      "links": {
+        "kukuFm": "https://kukufm.com/show/%E0%B0%9C%E0%B1%88-%E0%B0%B5%E0%B1%80%E0%B0%B0%E0%B0%BE%E0%B0%82%E0%B0%9C%E0%B0%A8%E0%B1%87%E0%B0%AF"
+      }
+    },
+    {
+      "title": "చిట్టి పొట్టి కథలు",
+      "description": "ధైర్యంగా, తెలివిగా బ్రతకటం నేర్పే కథల గురించి తెలుసుకోవాలంటే “చిట్టి పొట్టి కథలు” అనే ఆడియో బుక్‌ని లేట్ చేయకుండా వినండి.",
+      "thumbnail": "/uploads/vinumaree-chitti-potti-kathalu.webp",
+      "links": {
+        "kukuFm": "https://kukufm.com/show/%E0%B0%9A%E0%B0%BF%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B0%BF-%E0%B0%AA%E0%B1%8A%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B0%BF-%E0%B0%95%E0%B0%A5%E0%B0%B2%E0%B1%81-1"
+      }
+    },
+    {
+      "title": "పంచతంత్రం",
+      "description": "మానవ జీవితంలో అవసరమైన ఎన్నో ధర్మాలను, నీతి సూత్రాలను చక్కటి కథల రూపంలో తెలుసుకోవాలనుకుంటున్నారా? ఆసక్తికరమైన కథనంతో విష్ణుశర్మ బోధించిన “పంచతంత్రం” అనే ఆడియో పుస్తకాన్ని వినండి.",
+      "thumbnail": "/uploads/vinumaree-panchatantram.webp",
+      "links": {
+        "kukuFm": "https://kukufm.com/show/%E0%B0%AA%E0%B0%82%E0%B0%9A%E0%B0%A4%E0%B0%82%E0%B0%A4%E0%B1%8D%E0%B0%B0%E0%B0%82"
+      }
+    },
+    {
+      "title": "సాయి పారాయణం",
+      "description": "షిరిడీ సాయి బాబా మహత్యాలను గురించి తెలుసుకోవాలనుకుంటున్నారా? సాయి బాబా జీవిత చరిత్ర గురించి తెలుసుకోవాలనే ఆసక్తి మీలో ఉందా? అయితే తప్పకుండా “సాయి పారాయణం” అనే ఆడియో బుక్ వినండి.",
+      "thumbnail": "/uploads/vinumaree-sai-parayanam.webp",
+      "links": {
+        "kukuFm": "https://kukufm.com/show/%E0%B0%B8%E0%B0%BE%E0%B0%AF%E0%B0%BF-%E0%B0%AA%E0%B0%BE%E0%B0%B0%E0%B0%BE%E0%B0%AF%E0%B0%A3%E0%B0%82"
+      }
+    }
+  ],
   "i18n": {
     "en": {
       "vinumareeDescription": "Choose an episode and listen on your preferred podcast app.",
