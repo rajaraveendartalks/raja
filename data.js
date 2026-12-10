@@ -3,8 +3,12 @@
 // ============================================================================
 
 window.RR_DATA = {
+  "vinumaree": [],
   "i18n": {
     "en": {
+      "vinumareeDescription": "Choose an episode and listen on your preferred podcast app.",
+      "vinumareeEmpty": "Episodes coming soon.",
+      "vinumareeJump": "Listen to Vinumaree",
       "brandSub": "RAJA’S LEGACY LOUNGE",
       "navCatalog": "Legacy Lounge (15 Eps)",
       "navAnalytics": "Channel Analytics",
@@ -46,6 +50,9 @@ window.RR_DATA = {
       "reelsBadge": "94.4% REELS DISTRIBUTION • 92.8% NON-FOLLOWER REACH"
     },
     "te": {
+      "vinumareeDescription": "మీకు నచ్చిన ఎపిసోడ్‌ను ఎంచుకుని, మీకు ఇష్టమైన పాడ్‌కాస్ట్ యాప్‌లో వినండి.",
+      "vinumareeEmpty": "ఎపిసోడ్‌లు త్వరలో వస్తాయి.",
+      "vinumareeJump": "విను మరీ వినండి",
       "brandSub": "RAJA’S LEGACY LOUNGE",
       "navCatalog": "లెగసీ లాంజ్ (15 ఎపిసోడ్స్)",
       "navAnalytics": "ఛానెల్ గణాంకాలు",

@@ -1458,3 +1458,77 @@ footer {
     font-size: 1.85rem;
   }
 }
+
+/* Vinumaree audio catalog */
+#vinumaree {
+  background: var(--bg-secondary);
+}
+
+.vinumaree-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+}
+
+.vinumaree-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  background: var(--bg-surface);
+}
+
+.vinumaree-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--bg-secondary);
+}
+
+.vinumaree-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.vinumaree-detail h3 {
+  margin: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.vinumaree-detail p,
+#vinumaree-empty {
+  color: var(--text-secondary);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.vinumaree-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: auto 0 0;
+  padding: 6px 0 0;
+}
+
+.vinumaree-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-crimson-light);
+  color: var(--accent-crimson);
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.vinumaree-links a:hover {
+  text-decoration: underline;
+}
