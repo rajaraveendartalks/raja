@@ -129,6 +129,9 @@
       <button class="admin-nav-btn active" data-tab="episodes" onclick="switchAdminTab('episodes')">
         <span>🎬 Episodes (Videos)</span>
       </button>
+      <button class="admin-nav-btn" data-tab="vinumaree" onclick="switchAdminTab('vinumaree')">
+        <span>Vinumaree (Audio)</span>
+      </button>
       <button class="admin-nav-btn" data-tab="categories" onclick="switchAdminTab('categories')">
         <span>🗂️ Categories & Row Order</span>
       </button>
@@ -186,6 +189,7 @@
   <div class="toast-container" id="toast-container"></div>
 
   <script src="data.js"></script>
+  <script src="vinumaree.js"></script>
   <script>
     let currentTab = "episodes";
     let editingEpisodeIndex = -1;
@@ -284,12 +288,14 @@
           } else {
             showToast("✅ Published locally! Click '🚀 1-Click Deploy' to push to GitHub & Vercel.");
           }
+          return true;
         } else {
           showToast("❌ Error saving: " + json.error);
         }
       } catch (err) {
         showToast("❌ Could not connect to server.py.");
       }
+      return false;
     }
 
     async function triggerOneClickDeploy() {
@@ -380,6 +386,7 @@
     function renderCurrentTab() {
       const panel = document.getElementById("admin-main-panel");
       if (currentTab === "episodes") return renderEpisodesCMS(panel);
+      if (currentTab === "vinumaree") return renderVinumareeCMS(panel);
       if (currentTab === "categories") return renderCategoriesCMS(panel);
       if (currentTab === "reels") return renderReelsCMS(panel);
       if (currentTab === "headings") return renderHeadingsCMS(panel);
@@ -389,6 +396,117 @@
       if (currentTab === "stats") return renderStatsCMS(panel);
       if (currentTab === "deploy") return renderDeployCMS(panel);
       if (currentTab.startsWith("inbox-")) return renderInboxTab(panel, currentTab);
+    }
+
+    function renderVinumareeCMS(panel) {
+      const { platforms, listeningUrl, thumbnailUrl } = window.RR_VINUMAREE;
+      const episodes = window.RR_DATA.vinumaree || [];
+      panel.innerHTML = `
+        <div class="cms-card">
+          <h2>Vinumaree audio episodes</h2>
+          <p>Enter a title and short description, add a square cover, and include at least one listening link.</p>
+          <form id="vinumaree-editor">
+            <fieldset style="border:0; padding:0; margin:0; min-width:0;">
+              <div class="form-group"><label for="vinu-title">Title</label>
+                <input id="vinu-title" name="title" class="form-control" required maxlength="160" /></div>
+              <div class="form-group"><label for="vinu-description">Short description</label>
+                <textarea id="vinu-description" name="description" rows="3" class="form-control" required maxlength="450"></textarea></div>
+              <div class="form-group"><label for="vinu-thumbnail">Square thumbnail</label>
+                <div class="upload-box">
+                  <input id="vinu-thumbnail" name="thumbnail" class="form-control" required placeholder="/uploads/… or https://…" />
+                  <label class="btn btn-secondary">Upload image
+                    <input type="file" accept="image/png,image/jpeg,image/webp,image/avif" style="display:none;"
+                      onchange="uploadImageFile(this, 'vinu-thumbnail')" />
+                  </label>
+                </div>
+              </div>
+              <div class="dual-forms-grid">
+                ${Object.entries(platforms).map(([key, name]) => `
+                  <div class="form-group"><label for="vinu-${key}">${name}</label>
+                    <input id="vinu-${key}" name="${key}" type="url" placeholder="https://…" class="form-control" /></div>
+                `).join("")}
+              </div>
+              <button class="btn btn-primary" type="submit">Save episode</button>
+              <button class="btn btn-secondary" type="button" id="vinu-clear">New episode</button>
+            </fieldset>
+            <p id="vinu-error" role="status"></p>
+          </form>
+        </div>
+        <div class="cms-card">
+          <h3>Saved episodes</h3>
+          <ul id="vinu-episodes" style="list-style:none; padding:0;"></ul>
+        </div>`;
+
+      const form = panel.querySelector("#vinumaree-editor");
+      const status = panel.querySelector("#vinu-error");
+      const list = panel.querySelector("#vinu-episodes");
+      let activeIndex = -1;
+      form.querySelector("#vinu-clear").onclick = () => {
+        activeIndex = -1;
+        form.reset();
+        status.textContent = "";
+        form.elements.namedItem("title").focus();
+      };
+      episodes.forEach((episode, index) => {
+        const row = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "ep-btn-sm";
+        button.textContent = "Edit " + episode.title;
+        button.onclick = () => {
+          activeIndex = index;
+          for (const key of ["title", "description", "thumbnail"]) {
+            form.elements.namedItem(key).value = episode[key];
+          }
+          for (const key of Object.keys(platforms)) {
+            form.elements.namedItem(key).value = episode.links?.[key] || "";
+          }
+          status.textContent = "";
+          form.elements.namedItem("title").focus();
+        };
+        row.append(button);
+        list.append(row);
+      });
+      if (!episodes.length) list.textContent = "No Vinumaree episodes yet.";
+
+      form.onsubmit = async (event) => {
+        event.preventDefault();
+        const fields = new FormData(form);
+        const title = fields.get("title").trim();
+        const description = fields.get("description").trim();
+        const thumbnail = thumbnailUrl(fields.get("thumbnail").trim());
+        const links = {};
+        for (const key of Object.keys(platforms)) {
+          const value = fields.get(key).trim();
+          if (!value) continue;
+          const url = listeningUrl(value);
+          if (!url) {
+            status.textContent = "Enter an HTTPS listening link for " + platforms[key] + ".";
+            return;
+          }
+          links[key] = url;
+        }
+        if (!title || !description || !thumbnail || !Object.keys(links).length) {
+          status.textContent = "Add a title, description, valid thumbnail and at least one listening link.";
+          return;
+        }
+        const fieldset = form.querySelector("fieldset");
+        fieldset.disabled = true;
+        status.textContent = "Saving…";
+        const updated = [...episodes];
+        const entry = { title, description, thumbnail, links };
+        if (activeIndex < 0) updated.push(entry);
+        else updated[activeIndex] = entry;
+        window.RR_DATA.vinumaree = updated;
+        const saved = await saveAllSiteDataToBackend();
+        if (!saved) {
+          window.RR_DATA.vinumaree = episodes;
+          fieldset.disabled = false;
+          status.textContent = "Could not confirm the save. Check the CMS connection and try again.";
+          return;
+        }
+        if (currentTab === "vinumaree") renderCurrentTab();
+      };
     }
 
     // ========================================================================

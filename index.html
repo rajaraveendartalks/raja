@@ -29,6 +29,7 @@
 
     <ul class="nav-links">
       <li><a href="#catalog-section" data-i18n="navCatalog">Podcasts</a></li>
+      <li><a href="#vinumaree">Vinumaree</a></li>
       <li><a href="#guests-section" data-i18n="navGuests">Our Guests</a></li>
       <li><a href="#sponsors-section" data-i18n="navSponsors">Brand Partners</a></li>
       <li><a href="#network-section" data-i18n="navNetwork">Contact</a></li>
@@ -165,8 +166,23 @@
         </div>
       </div>
 
+      <p style="margin-bottom:16px;"><a class="btn btn-secondary" href="#vinumaree" data-i18n="vinumareeJump">Listen to Vinumaree</a></p>
+
       <!-- Netflix Horizontal Swimlanes (Ordered by Category Position in Admin CMS) -->
       <div id="netflix-swimlanes-container"></div>
+    </div>
+  </section>
+
+  <section id="vinumaree" aria-labelledby="vinumaree-title">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="vinumaree-title">Vinumaree</h2>
+          <p data-i18n="vinumareeDescription">Choose an episode and listen on your preferred podcast app.</p>
+        </div>
+      </div>
+      <div class="vinumaree-grid" id="vinumaree-grid"></div>
+      <p id="vinumaree-empty" data-i18n="vinumareeEmpty">Episodes coming soon.</p>
     </div>
   </section>
 
@@ -667,6 +683,7 @@
   <!-- SCRIPTS -->
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="vinumaree.js"></script>
 </body>
 
 </html>
