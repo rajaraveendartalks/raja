@@ -5,5 +5,15 @@
       "destination": "https://raja-dates-private.rajaraveendartalks.chatgpt.site/",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/dates-preview",
+      "destination": "https://raja-dates-google-check.rajaraveendartalks.chatgpt.site/dates-preview"
+    },
+    {
+      "source": "/dates-preview/:path*",
+      "destination": "https://raja-dates-google-check.rajaraveendartalks.chatgpt.site/dates-preview/:path*"
+    }
   ]
 }
