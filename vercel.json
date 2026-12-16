@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/dates",
+      "destination": "https://raja-dates-private.rajaraveendartalks.chatgpt.site/",
+      "permanent": false
+    }
+  ]
+}
