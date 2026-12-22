@@ -4,6 +4,9 @@ import base64
 import time
 import re
 import subprocess
+import sys
+import threading
+import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
@@ -20,6 +23,7 @@ TRACKED_ITEMS = [
     "index.html",
     "admin.html",
     "app.js",
+    "vinumaree.js",
     "data.js",
     "database.json",
     "styles.css",
@@ -98,10 +102,9 @@ def deploy_to_github_and_vercel(commit_msg=None):
     if not commit_msg:
         commit_msg = f"Admin CMS Live Update ({time.strftime('%Y-%m-%d %H:%M:%S')})"
 
-    # Ensure git initialized and user configured
+    # Publish from a clone so local edits start from the site's history.
     if not os.path.exists(os.path.join(BASE_DIR, ".git")):
-        run_git(["init"])
-        run_git(["branch", "-M", branch])
+        return {"ok": False, "message": "Use a Git clone of the website repository to publish."}
 
     run_git(["config", "user.name", "Raja Raveendar Admin CMS"])
     run_git(["config", "user.email", "rajaraveendartalks@users.noreply.github.com"])
@@ -122,7 +125,7 @@ def deploy_to_github_and_vercel(commit_msg=None):
             repo_path += ".git"
         push_target = f"https://x-access-token:{token}@github.com/{repo_path}"
 
-    code, out, err = run_git(["push", "--force", push_target, f"HEAD:{branch}"], timeout=45)
+    code, out, err = run_git(["push", push_target, f"HEAD:{branch}"], timeout=45)
 
     # Mask token in any output
     if token:
@@ -208,17 +211,11 @@ class RajaRaveendarBackendHandler(SimpleHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
         self.wfile.write(body)
 
     def do_OPTIONS(self):
         self.send_response(200)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
 
     def do_GET(self):
@@ -239,6 +236,10 @@ class RajaRaveendarBackendHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
+        allowed_origins = {"http://localhost:8090", "http://127.0.0.1:8090"}
+        origin = self.headers.get("Origin")
+        if origin and origin not in allowed_origins:
+            return self._send_json({"ok": False, "error": "Use the local CMS to make changes."}, 403)
         content_len = int(self.headers.get("Content-Length", 0))
         raw_body = self.rfile.read(content_len) if content_len > 0 else b"{}"
 
@@ -256,7 +257,7 @@ class RajaRaveendarBackendHandler(SimpleHTTPRequestHandler):
 
             cfg = load_deploy_config()
             deploy_result = None
-            if cfg.get("autoDeployOnSave"):
+            if cfg.get("autoDeployOnSave") and payload.get("deploy", True):
                 deploy_result = deploy_to_github_and_vercel("Admin CMS Auto-Deploy Update")
 
             return self._send_json({
@@ -363,5 +364,7 @@ if __name__ == "__main__":
     print(f" -> Main Website:    http://localhost:{port}/index.html")
     print(f" -> Admin Dashboard: http://localhost:{port}/admin.html")
     print("============================================================")
-    server = ThreadingHTTPServer(("0.0.0.0", port), RajaRaveendarBackendHandler)
+    server = ThreadingHTTPServer(("127.0.0.1", port), RajaRaveendarBackendHandler)
+    if "--open-admin" in sys.argv:
+        threading.Thread(target=webbrowser.open, args=(f"http://localhost:{port}/admin.html",), daemon=True).start()
     server.serve_forever()
