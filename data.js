@@ -58,13 +58,13 @@ window.RR_DATA = {
       "messageGuestBtn": "💬 Send Query / Business Lead to Guest",
       "joinPanelBtn": "✨ Suggest Upcoming Questions",
       "networkBtn": "🚀 Join Creator / Influencer / Intern Network",
-      "statsTitle": "Verified Multi-Platform Reach & Channel Analytics (2026)",
-      "statsSub": "689.3K+ YouTube Subscribers • 2.56 Crore+ YT Views • 8.2M Monthly IG Reel Views • 6.49M Facebook Views",
+      "statsTitle": "Multi-Platform Reach & Channel Analytics (2026)",
+      "statsSub": "7,36,747 combined subscribers & followers • 14.13 Crore views • 16.4 Lakh reported watch hours",
       "personaTitle": "What Sets Raja Raveendar & Legacy Lounge Apart",
       "catalogTitle": "Raja’s Legacy Lounge — All 15 Published Episodes",
       "catalogSub": "Explore all 15 unfiltered episodes on Raja Raveendar Talks. Click any episode for video references, topic discussions, audience polls, or to send a business lead/query to the guest.",
-      "reelsTitle": "🔥 Viral Reels & Multi-Platform Hits (94.4% Reel Distribution)",
-      "reelsSub": "8.2M Monthly Instagram Reel Views (3.4M Unique Viewers) & 6.49M Facebook Views with 92.8% Non-Follower Organic Discovery",
+      "reelsTitle": "🔥 Viral Reels & Multi-Platform Hits",
+      "reelsSub": "Explore highlights from our conversations. Instagram: 8.81 Crore total views • Facebook: 1.50 Crore total views.",
       "wisdomTitle": "✨ Iconic Quotes & Unfiltered Moments from Legacy Lounge",
       "wisdomSub": "Shareable insights from Ram Gopal Varma, Dr. Nori Dattatreyudu, Jayasudha, Bandla Ganesh, Dr. Rajasekhar & more",
       "guestsTitle": "🌟 Legacy Lounge Guest Hall of Fame — Send a Query or Business Lead",
@@ -80,7 +80,7 @@ window.RR_DATA = {
       "personaBadge": "PROFILE & GUIDING PHILOSOPHY",
       "personaSub": "“జీవితం ఒక ప్రయాణం… ప్రతి మనిషి ఒక కథ” — Multidisciplinary Conversations, Authentic Storytelling, and Responsible Long-Form Content.",
       "catalogBadge": "RAJA RAVEENDAR TALKS - LEGACY LOUNGE",
-      "reelsBadge": "94.4% REELS DISTRIBUTION • 92.8% NON-FOLLOWER REACH"
+      "reelsBadge": "MULTI-PLATFORM REELS & SHORTS"
     },
     "te": {
       "vinumareeDescription": "మీకు నచ్చిన ఎపిసోడ్‌ను ఎంచుకుని, మీకు ఇష్టమైన పాడ్‌కాస్ట్ యాప్‌లో వినండి.",
@@ -103,12 +103,12 @@ window.RR_DATA = {
       "joinPanelBtn": "✨ రాబోయే ఎపిసోడ్ కోసం ప్రశ్నలు అడగండి",
       "networkBtn": "🚀 క్రియేటర్ / ఇన్‌ఫ్లుయెన్సర్ / ఇంటర్న్ రిజిస్ట్రేషన్",
       "statsTitle": "రాజా రవీందర్ టాక్స్ — సోషల్ మీడియా & ఛానెల్ వృద్ధి గణాంకాలు (2026)",
-      "statsSub": "689.3K+ యూట్యూబ్ సబ్‌స్క్రైబర్లు • 2.56 కోట్ల వ్యూస్ • 82 లక్షల ఇన్‌స్టాగ్రామ్ రీల్స్ వ్యూస్ • 64.9 లక్షల ఫేస్‌బుక్ వ్యూస్",
+      "statsSub": "మొత్తం 7,36,747 సబ్‌స్క్రైబర్లు, ఫాలోవర్లు • 14.13 కోట్ల వ్యూస్ • 16.4 లక్షల వాచ్ అవర్స్",
       "personaTitle": "రాజా రవీందర్ & లెగసీ లాంజ్ ప్రత్యేకతలు",
       "catalogTitle": "రాజాస్ లెగసీ లాంజ్ — మొత్తం 15 ఎపిసోడ్‌లు",
       "catalogSub": "రామ్ గోపాల్ వర్మ, జయసుధ, డా. రాజశేఖర్, డా. నోరి దత్తాత్రేయుడు, బండ్ల గణేష్, దివి, రఘురామ కృష్ణంరాజు తదితరుల ఎపిసోడ్‌లు చూడండి.",
-      "reelsTitle": "🔥 వైరల్ రీల్స్ & షార్ట్స్ (94.4% రీల్స్ రీచ్)",
-      "reelsSub": "ఇన్‌స్టాగ్రామ్‌లో 8.2 మిలియన్ వ్యూస్ మరియు ఫేస్‌బుక్‌లో 6.49 మిలియన్ వ్యూస్ సాధించిన క్లిప్స్",
+      "reelsTitle": "🔥 వైరల్ రీల్స్ & షార్ట్స్",
+      "reelsSub": "మా సంభాషణల్లోని ముఖ్యాంశాలు. ఇన్‌స్టాగ్రామ్‌లో 8.81 కోట్ల మొత్తం వ్యూస్ • ఫేస్‌బుక్‌లో 1.50 కోట్ల మొత్తం వ్యూస్.",
       "wisdomTitle": "✨ లెగసీ లాంజ్ నుండి ఆణిముత్యాలు (Unfiltered Quotes)",
       "wisdomSub": "మా అతిథులు పంచుకున్న జీవిత సత్యాలు వాట్సాప్ & ఇన్‌స్టాగ్రామ్‌లో షేర్ చేయండి",
       "guestsTitle": "🌟 మా విశిష్ట అతిథులు — నేరుగా క్వెరీ లేదా బిజినెస్ లీడ్ పంపండి",
@@ -124,92 +124,138 @@ window.RR_DATA = {
       "personaBadge": "ప్రొఫైల్ & సిద్ధాంతం",
       "personaSub": "“జీవితం ఒక ప్రయాణం… ప్రతి మనిషి ఒక కథ” — విభిన్న రంగాల ప్రముఖులతో నిజాయితీతో కూడిన సంభాషణలు.",
       "catalogBadge": "రాజా రవీందర్ టాక్స్ - లెగసీ లాంజ్",
-      "reelsBadge": "94.4% రీల్స్ రీచ్ • 92.8% ఆర్గానిక్ వ్యూస్"
+      "reelsBadge": "మల్టీ-ప్లాట్‌ఫామ్ రీల్స్ & షార్ట్స్"
     }
   },
   "socialStats": [
     {
-      "id": "yt_subs",
-      "label": "YouTube Subscribers",
-      "labelTe": "యూట్యూబ్ సబ్‌స్క్రైబర్లు",
-      "value": "529.2",
-      "suffix": "K+",
-      "subtext": "Official Channel: Raja Raveendar Talks",
-      "platform": "YouTube Followers",
-      "color": "#C8102E",
-      "icon": "👥",
-      "link": "https://www.youtube.com/@RajaRaveendarTalks"
-    },
-    {
       "id": "yt_views",
       "label": "YouTube Total Views",
       "labelTe": "యూట్యూబ్ మొత్తం వ్యూస్",
-      "value": "2.98",
-      "suffix": " Cr+",
-      "subtext": "15 Episodes of Raja’s Legacy Lounge",
-      "platform": "YouTube Views",
-      "color": "#E11D48",
+      "value": "3.30",
+      "suffix": " Cr",
+      "subtext": "5,26,774 Subscribers • 8.9 Lakh watch hours",
+      "platform": "YouTube",
+      "color": "#C8102E",
       "icon": "▶️",
       "link": "https://www.youtube.com/@RajaRaveendarTalks"
     },
     {
       "id": "ig_performance",
-      "label": "Instagram @rajaraveendar",
-      "labelTe": "ఇన్‌స్టాగ్రామ్ రీల్ వ్యూస్ & ఫాలోవర్లు",
-      "value": "3.8 ",
-      "suffix": "Cr+",
-      "subtext": "46K Followers",
-      "platform": "Instagram Reels",
+      "label": "Instagram Total Views",
+      "labelTe": "ఇన్‌స్టాగ్రామ్ మొత్తం వ్యూస్",
+      "value": "8.81",
+      "suffix": " Cr",
+      "subtext": "55,548 Followers • 5.4 Lakh watch hours",
+      "platform": "Instagram",
       "color": "#D97706",
       "icon": "📸",
       "link": "#analytics-section"
     },
     {
       "id": "fb_performance",
-      "label": "Facebook Analytics",
-      "labelTe": "ఫేస్‌బుక్ వ్యూస్ (+1,362%)",
-      "value": "1.5",
-      "suffix": "Cr+",
-      "subtext": "150 K Followers",
-      "platform": "Facebook Reach",
+      "label": "Facebook Total Views",
+      "labelTe": "ఫేస్‌బుక్ మొత్తం వ్యూస్",
+      "value": "1.50",
+      "suffix": " Cr",
+      "subtext": "1,49,870 Followers • 2.1 Lakh watch hours",
+      "platform": "Facebook",
       "color": "#0D9488",
       "icon": "📈",
+      "link": "#analytics-section"
+    },
+    {
+      "id": "x_performance",
+      "label": "X (Twitter) Total Views",
+      "labelTe": "ఎక్స్ (ట్విట్టర్) మొత్తం వ్యూస్",
+      "value": "0.52",
+      "suffix": " Cr",
+      "subtext": "4,555 Followers • Watch hours not reported",
+      "platform": "X (Twitter)",
+      "color": "#334155",
+      "icon": "𝕏",
       "link": "#analytics-section"
     }
   ],
   "analyticsReport": {
+    "youtubeKPIs": [
+      {
+        "metric": "Total Views",
+        "value": "3.30 Crore",
+        "insight": "Reported platform views",
+        "growth": "Reported platform views"
+      },
+      {
+        "metric": "Subscribers",
+        "value": "5,26,774",
+        "insight": "Reported audience count",
+        "growth": "Reported audience count"
+      },
+      {
+        "metric": "Watch Hours",
+        "value": "8.9 Lakh",
+        "insight": "Reported watch hours",
+        "growth": "Reported watch hours"
+      }
+    ],
     "instagramKPIs": [
       {
-        "metric": "Reel Views",
-        "value": "8.2M (82L)",
-        "insight": "@rajaraveendar 30-Day Reel Views"
+        "metric": "Total Views",
+        "value": "8.81 Crore",
+        "insight": "Reported platform views",
+        "growth": "Reported platform views"
       },
       {
         "metric": "Followers",
-        "value": "38K Followers",
-        "insight": "Official Instagram Community"
+        "value": "55,548",
+        "insight": "Reported audience count",
+        "growth": "Reported audience count"
       },
       {
-        "metric": "Unique Viewers",
-        "value": "3.4M (34L)",
-        "insight": "Organic reach across Instagram"
+        "metric": "Watch Hours",
+        "value": "5.4 Lakh",
+        "insight": "Reported watch hours",
+        "growth": "Reported watch hours"
       }
     ],
     "facebookKPIs": [
       {
         "metric": "Total Views",
-        "value": "6.49M Views",
-        "growth": "+1,362% Growth"
+        "value": "1.50 Crore",
+        "insight": "Reported platform views",
+        "growth": "Reported platform views"
       },
       {
-        "metric": "Follower & Organic Reach",
-        "value": "92.8%",
-        "growth": "Non-Follower Organic Discovery"
+        "metric": "Followers",
+        "value": "1,49,870",
+        "insight": "Reported audience count",
+        "growth": "Reported audience count"
       },
       {
-        "metric": "Reels Distribution",
-        "value": "94.4% Reels",
-        "growth": "3.95M 3-Second Views"
+        "metric": "Watch Hours",
+        "value": "2.1 Lakh",
+        "insight": "Reported watch hours",
+        "growth": "Reported watch hours"
+      }
+    ],
+    "twitterKPIs": [
+      {
+        "metric": "Total Views",
+        "value": "52 Lakh (0.52 Crore)",
+        "insight": "Reported platform views",
+        "growth": "Reported platform views"
+      },
+      {
+        "metric": "Followers",
+        "value": "4,555",
+        "insight": "Reported audience count",
+        "growth": "Reported audience count"
+      },
+      {
+        "metric": "Watch Hours",
+        "value": "Not reported",
+        "insight": "Not provided in the spreadsheet",
+        "growth": "Not provided in the spreadsheet"
       }
     ]
   },
@@ -218,11 +264,11 @@ window.RR_DATA = {
       "id": "podcaster",
       "role": "Raja’s Legacy Lounge",
       "roleTe": "రాజాస్ లెగసీ లాంజ్",
-      "badge": "529.2K+ YT Subscribers",
+      "badge": "5,26,774 YT Subscribers",
       "headline": "“జీవితం ఒక ప్రయాణం… ప్రతి మనిషి ఒక కథ” (Life is a journey… every person has a story)",
       "description": "Stepping into the digital space on his official YouTube channel 'Raja Raveendar Talks', Raja’s Legacy Lounge moves far beyond standard celebrity interviews—welcoming Film Personalities, Political Leaders, Policy Makers, Doctors, Wellness Coaches, and Tech Innovators for unscripted, long-form dialogues.",
       "highlights": [
-        "15 Landmark Episodes & 2.56 Crore+ Views",
+        "3.30 Crore YouTube Views",
         "Multidisciplinary: Cinema, Politics, Healthcare & AI",
         "Unscripted, Responsible & High-Retention Storytelling"
       ],

@@ -97,6 +97,7 @@
     });
 
     renderSocialStats();
+    renderAnalyticsDashboard();
     renderPersonas();
     renderNetflixCatalog();
     renderViralReels();
@@ -124,7 +125,7 @@
       .join("");
   }
 
-  // 2B. Render Clean Views & Followers Overview (YouTube, Instagram, Facebook — No Monthly Breakdown)
+  // 2B. Reported views, followers and watch hours for each platform.
   window.switchAnalyticsTab = function (tab) {
     state.activeAnalyticsTab = tab;
     renderAnalyticsDashboard();
@@ -135,62 +136,39 @@
     if (!container) return;
 
     const rpt = DATA.analyticsReport;
-    const tab = state.activeAnalyticsTab === "youtube" ? "instagram" : state.activeAnalyticsTab;
-
-    let bodyHTML = "";
-    if (tab === "instagram") {
-      bodyHTML = `
-        <div>
-          <span class="pill-badge pill-gold">INSTAGRAM • @rajaraveendar</span>
-          <h3 style="font-size:1.35rem; font-weight:900; margin-top:6px;">8.2M (82L) Reel Views • 38K Followers • 3.4M Unique Viewers</h3>
-          <div class="kpi-mini-grid">
-            ${rpt.instagramKPIs
-              .map(
-                (k) => `
-              <div class="kpi-mini-card">
-                <div style="font-size:0.78rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">${k.metric}</div>
-                <div class="kpi-val">${k.value}</div>
-                <div style="font-size:0.8rem; color:var(--text-muted);">${k.insight}</div>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        </div>
-      `;
-    } else {
-      bodyHTML = `
-        <div>
-          <span class="pill-badge pill-crimson">FACEBOOK ANALYTICS</span>
-          <h3 style="font-size:1.35rem; font-weight:900; margin-top:6px;">6.49M Views (+1,362% Growth) • 92.8% Non-Follower Organic Reach</h3>
-          <div class="kpi-mini-grid">
-            ${rpt.facebookKPIs
-              .map(
-                (k) => `
-              <div class="kpi-mini-card">
-                <div style="font-size:0.78rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">${k.metric}</div>
-                <div class="kpi-val">${k.value}</div>
-                <div style="font-size:0.8rem; color:#0D9488; font-weight:700;">${k.growth}</div>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        </div>
-      `;
-    }
+    const platforms = [
+      { id: "youtube", name: "YouTube", icon: "▶️", badge: "YOUTUBE ANALYTICS" },
+      { id: "instagram", name: "Instagram", icon: "📸", badge: "INSTAGRAM ANALYTICS" },
+      { id: "facebook", name: "Facebook", icon: "📈", badge: "FACEBOOK ANALYTICS" },
+      { id: "twitter", name: "X (Twitter)", icon: "𝕏", badge: "X (TWITTER) ANALYTICS" }
+    ];
+    const selected = platforms.find((p) => p.id === state.activeAnalyticsTab) || platforms[0];
+    const metrics = rpt[selected.id + "KPIs"] || [];
+    const note = state.lang === "te"
+      ? "29 డిసెంబర్ 2026న అందించిన గణాంకాలు. ప్లాట్‌ఫామ్‌ల వారీ మొత్తం; కాలపరిమితి పేర్కొనలేదు. ఎక్స్ వాచ్ అవర్స్ అందుబాటులో లేవు."
+      : "Figures supplied 29 Dec 2026. Combined platform counts, not unique people. Reporting period unspecified; X watch hours not reported.";
 
     container.innerHTML = `
       <div class="analytics-tabs">
-        <button class="persona-tab-btn ${tab === "instagram" ? "active" : ""}" onclick="switchAnalyticsTab('instagram')">
-          📸 Instagram @rajaraveendar (8.2M Reel Views • 38K Followers)
-        </button>
-        <button class="persona-tab-btn ${tab === "facebook" ? "active" : ""}" onclick="switchAnalyticsTab('facebook')">
-          📈 Facebook Analytics (6.49M Views • +1,362%)
-        </button>
+        ${platforms.map((p) => `
+          <button class="persona-tab-btn ${selected.id === p.id ? "active" : ""}" onclick="switchAnalyticsTab('${p.id}')">${p.icon} ${p.name}</button>
+        `).join("")}
       </div>
       <div class="analytics-panel">
-        ${bodyHTML}
+        <div>
+          <span class="pill-badge pill-crimson">${selected.badge}</span>
+          <h3 style="font-size:1.35rem; font-weight:900; margin-top:6px;">${selected.name} Platform Reach</h3>
+          <div class="kpi-mini-grid">
+            ${metrics.map((k) => `
+              <div class="kpi-mini-card">
+                <div style="font-size:0.78rem; font-weight:800; color:var(--text-secondary); text-transform:uppercase;">${k.metric}</div>
+                <div class="kpi-val">${k.value}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${k.insight || k.growth || ""}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:14px;">${note}</p>
       </div>
     `;
   }
